@@ -1,0 +1,69 @@
+type Query {
+    products: [Product!]!
+    productsByCategory(categoryId: ID!): [Product!]!
+    productById(id: ID!): Product
+    categories: [Category!]!
+    categoryById(id: ID!): Category
+    searchProducts(keyword: String = "", page: Int! = 0, size: Int! = 5): ProductPage!
+    searchCategories(keyword: String = "", page: Int! = 0, size: Int! = 5): CategoryPage!
+}
+
+type Mutation {
+    createProduct(product: ProductInput!): Product!
+    updateProduct(id: ID!, product: ProductInput!): Product!
+    deleteProduct(id: ID!): Boolean!
+    createCategory(category: CategoryInput!): Category!
+    updateCategory(id: ID!, category: CategoryInput!): Category!
+    deleteCategory(id: ID!): Boolean!
+}
+
+type Product {
+    id: ID!
+    productName: String!
+    price: Float!
+    discount: Float!
+    quantity: Int!
+    active: Boolean!
+    description: String!
+    images: String
+    createDate: String!
+    category: Category!
+}
+
+type Category {
+    id: ID!
+    categoryName: String!
+    icon: String
+}
+
+input ProductInput {
+    productName: String!
+    price: Float!
+    discount: Float
+    quantity: Int!
+    active: Boolean
+    description: String
+    categoryId: ID!
+    images: String
+}
+
+input CategoryInput {
+    categoryName: String!
+    icon: String
+}
+
+type ProductPage {
+    items: [Product!]!
+    page: Int!
+    size: Int!
+    totalPages: Int!
+    totalElements: Int!
+}
+
+type CategoryPage {
+    items: [Category!]!
+    page: Int!
+    size: Int!
+    totalPages: Int!
+    totalElements: Int!
+}

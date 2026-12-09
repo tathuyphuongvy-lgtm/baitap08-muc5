@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS bt08_muc5_graphql
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

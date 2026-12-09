@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body class="graphql" th:attr="data-api=@{/graphql}">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="shell main">
+    <section class="home-intro">
+        <div>
+            <h1>Khám phá thiết bị</h1>
+            <p>Sản phẩm được sắp xếp theo giá từ thấp đến cao.</p>
+        </div>
+        <label for="category-filter"><span id="category-filter-label">Lọc theo danh mục</span>
+            <select id="category-filter" aria-labelledby="category-filter-label" disabled>
+                <option value="">Tất cả danh mục</option>
+            </select>
+        </label>
+    </section>
+    <div class="section-heading">
+        <h2 id="collection-title">Tất cả sản phẩm</h2>
+        <span id="product-count" aria-live="polite"></span>
+    </div>
+    <p id="home-status" class="empty home-status" role="status">Đang tải sản phẩm…</p>
+    <section id="product-grid" class="card-grid" aria-labelledby="collection-title"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script defer th:src="@{/js/home.js}"></script>
+</body>
+</html>

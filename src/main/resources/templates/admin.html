@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body class="graphql" th:attr="data-resource=${resource},data-api=@{/graphql}">
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="shell main">
+    <div class="page-heading">
+        <div>
+            <h1 th:text="${pageTitle}">Sản phẩm</h1>
+            <p th:text="${resource == 'product' ? 'Quản lý giá và số lượng theo danh mục.' : 'Quản lý các nhóm dùng để phân loại sản phẩm.'}"></p>
+        </div>
+        <button type="button" class="button primary" id="create">
+            <span class="plus" aria-hidden="true">+</span>
+            <span th:text="${resource == 'product' ? 'Thêm sản phẩm' : 'Thêm danh mục'}"></span>
+        </button>
+    </div>
+
+    <p class="notice" id="status" role="status" hidden></p>
+    <section class="panel" aria-label="Danh sách quản lý">
+        <div class="toolbar">
+            <form id="search-form" class="search">
+                <label class="sr-only" for="keyword">Tìm theo tên</label>
+                <input id="keyword" name="keyword" type="search" maxlength="120" placeholder="Nhập tên để tìm" autocomplete="off">
+                <button class="button" type="submit">Tìm kiếm</button>
+                <button class="button text-button" type="button" id="clear-search" hidden>Xóa bộ lọc</button>
+            </form>
+            <label class="page-size"><span id="page-size-label">Số dòng</span>
+                <select id="page-size" aria-labelledby="page-size-label">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu">
+            <table th:classappend="${resource == 'product' ? 'product-table' : ''}">
+                <thead>
+                <tr th:if="${resource == 'product'}">
+                    <th scope="col">ID</th><th scope="col">Sản phẩm</th><th scope="col">Danh mục</th>
+                    <th scope="col" class="number">Giá</th><th scope="col" class="number">Số lượng</th>
+                    <th scope="col">Trạng thái</th><th scope="col" class="actions">Thao tác</th>
+                </tr>
+                <tr th:if="${resource == 'category'}">
+                    <th scope="col">ID</th><th scope="col">Danh mục</th><th scope="col" class="actions">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <p id="table-message" class="empty" role="status">Đang tải dữ liệu…</p>
+        <div class="pagination">
+            <span id="results" aria-live="polite"></span>
+            <div>
+                <button class="button" id="prev" type="button" disabled>Trước</button>
+                <span id="page-number">1 / 1</span>
+                <button class="button" id="next" type="button" disabled>Sau</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+        <div class="modal-heading"><h2 id="editor-title"></h2><button type="button" class="button close" id="close-dialog" aria-label="Đóng">×</button></div>
+        <p id="editor-error" class="notice error" role="alert" hidden></p>
+        <label>
+            <span th:text="${resource == 'product' ? 'Tên sản phẩm' : 'Tên danh mục'}"></span>
+            <input type="text" name="name" required maxlength="120" autofocus>
+        </label>
+        <div class="fields" th:if="${resource == 'product'}">
+            <label><span id="category-field-label">Danh mục</span>
+                <select name="categoryId" aria-labelledby="category-field-label" required></select>
+            </label>
+            <label>Giá (₫)
+                <input type="number" name="price" min="0" max="999999999999.99" step="0.01" required>
+            </label>
+            <label>Số lượng
+                <input type="number" name="quantity" min="0" max="2147483647" step="1" value="0" required>
+            </label>
+            <label>Giảm giá (%)
+                <input type="number" name="discount" min="0" max="100" step="0.01" value="0" required>
+            </label>
+            <label class="wide">Mô tả
+                <textarea name="description" rows="3" maxlength="1000"></textarea>
+            </label>
+            <label class="checkbox wide"><input type="checkbox" name="active" checked> Đang bán</label>
+        </div>
+        <label>URL ảnh
+            <input type="url" name="imageUrl" placeholder="https://…" maxlength="500">
+        </label>
+
+
+        <div class="modal-actions">
+            <button class="button" type="button" id="cancel">Hủy</button>
+            <button class="button primary" type="submit" id="save">Lưu</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form">
+        <div class="modal-heading"><h2 id="delete-title" th:text="${resource == 'product' ? 'Xóa sản phẩm' : 'Xóa danh mục'}"></h2></div>
+        <p class="delete-description">Bạn có muốn xóa <strong id="delete-name"></strong>?</p>
+        <p id="delete-error" class="notice error" role="alert" hidden></p>
+        <div class="modal-actions">
+            <button type="button" class="button" id="cancel-delete" autofocus>Hủy</button>
+            <button type="submit" class="button danger" id="confirm-delete">Xóa</button>
+        </div>
+    </form>
+</dialog>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script defer th:src="@{/js/admin.js}"></script>
+</body>
+</html>

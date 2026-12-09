@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' | Danh mục thiết bị'}">Danh mục thiết bị</title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+    <script defer th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+    <script defer th:src="@{/js/api.js}"></script>
+    <script defer th:src="@{/js/catalog.js}"></script>
+</head>
+<body>
+<header class="topbar" th:fragment="header">
+    <div class="shell topbar-inner">
+        <a class="brand" th:href="@{/}">
+            <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>Danh mục thiết bị <small>GraphQL</small></span>
+        </a>
+        <nav class="nav" aria-label="Điều hướng chính">
+            <a th:href="@{/}" th:attr="aria-current=${resource == null ? 'page' : null}">Trang chủ</a>
+            <a th:href="@{/admin/products}" th:attr="aria-current=${resource == 'product' ? 'page' : null}">Sản phẩm</a>
+            <a th:href="@{/admin/categories}" th:attr="aria-current=${resource == 'category' ? 'page' : null}">Danh mục</a>
+        </nav>
+        <a class="api-link" th:href="@{/graphiql}">GraphiQL <span aria-hidden="true">↗︎</span></a>
+    </div>
+</header>
+<footer class="shell footer" th:fragment="footer">
+    <span>BT08 · Mục 5</span>
+    <span>Nguyễn Hữu Vinh · 24110066</span>
+</footer>
+</body>
+</html>
